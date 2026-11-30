@@ -1,0 +1,15 @@
+function config = default_config()
+    config.sim.mode.system                               = SystemSym.Nominal;
+    config.sim.mode.controller                           = ControllerType.None;
+    config.sim.mode.controllerConfig.action              = ControllerAction.PID_zeta_omega;
+    config.sim.mode.controllerConfig.payloadCompensation = ControllerPayloadCompensation.NotActive;
+    config.sim.mode.payload                              = Payload.None;
+    config.sim.mode.inputSaturation                      = InputSaturation.NotActive;
+    config.sim.mode.refGeneration                        = RefGeneration.Trajectory;
+    config.sim.mode.stateObservability                   = StateObservability.FullStateMeasurement;
+    config.sim.mode.disturbances.external                = ExtDisturbances.None;
+    config.sim.mode.disturbances.measurements            = MeasDisturbances.None;
+    config.sim.reloadFunc                                = false;
+    config.sim.autoPlot                                  = true; % plots each simulation runned
+    config.sim.saveLastSim                               = true; % saves last simulation in last_simulation_run
+end
