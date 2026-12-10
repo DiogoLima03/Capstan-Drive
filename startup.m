@@ -28,10 +28,10 @@ function startup()
         cd(workDir);
     end
 
-    % 6. Open main Simulink model if it isn't already open
-    if ~bdIsLoaded('main')
-        open_system('main');
+    % 6. Open capstan_main Simulink model if it isn't already open
+    if ~bdIsLoaded('capstan_main')
+        open_system('capstan_main');
     end
 
-    fprintf('[SCARARobot] Workspace initialized.\n');
+    fprintf('<a href="">[CapstanDrive] Workspace initialized.</a>\n');
 end

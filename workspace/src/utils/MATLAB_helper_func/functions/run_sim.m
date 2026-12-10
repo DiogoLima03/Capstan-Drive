@@ -1,5 +1,5 @@
 function run_sim(config)
-%RUN_SIM Runs main.slx, places 'out' directly in Base Workspace, and runs autoPlot if enabled.
+%RUN_SIM Runs capstan_main.slx, places 'out' directly in Base Workspace, and runs autoPlot if enabled.
     arguments
         config (1,1) struct
     end
@@ -7,7 +7,7 @@ function run_sim(config)
     assignin('base', 'config', config);
 
     % Run simulation and push 'out' directly into Base Workspace under the exact name 'out'
-    simOut = sim('main');
+    simOut = sim('capstan_main', 'SimulationMode', 'normal');
     assignin('base', 'out', simOut);
 
     % Trigger plotting/saving via plotting_results (also puts 'plotData' in Base Workspace)

@@ -1,5 +1,5 @@
 function config = default_config()
-    config.sim.mode.system                               = SystemSym.Nominal;
+    config.sim.mode.system                               = SystemSym.Experiment;
     config.sim.mode.controller                           = ControllerType.None;
     config.sim.mode.controllerConfig.action              = ControllerAction.PID_zeta_omega;
     config.sim.mode.controllerConfig.payloadCompensation = ControllerPayloadCompensation.NotActive;
@@ -11,5 +11,6 @@ function config = default_config()
     config.sim.mode.disturbances.measurements            = MeasDisturbances.None;
     config.sim.reloadFunc                                = false;
     config.sim.autoPlot                                  = true; % plots each simulation runned
+    config.hw.autoPlot                                   = true; % auto plots the hardware signals
     config.sim.saveLastSim                               = true; % saves last simulation in last_simulation_run
 end

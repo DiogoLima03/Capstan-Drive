@@ -1,5 +1,5 @@
 classdef SystemSym < Simulink.IntEnumType
     enumeration
-        Nominal(1)
+        Experiment(1)
     end
 end
