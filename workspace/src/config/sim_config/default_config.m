@@ -11,6 +11,11 @@ function config = default_config()
     config.sim.mode.disturbances.measurements            = MeasDisturbances.None;
     config.sim.reloadFunc                                = false;
     config.sim.autoPlot                                  = true; % plots each simulation runned
-    config.hw.autoPlot                                   = true; % auto plots the hardware signals
     config.sim.saveLastSim                               = true; % saves last simulation in last_simulation_run
+
+    config.hw.autoPlot                                   = true; % auto plots the hardware signals
+    
+    % motor
+    config.hw.motor.Enable                                = MotorEnable.Off;              % turn on the motor
+    config.hw.motor.Mode                                  = MotorMode.TorqueCommands;     % sets the mode of the motor (torque or velocity mode)
 end

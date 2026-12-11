@@ -3,6 +3,8 @@ function data = run_hw(config, mdl)
     if nargin < 2, mdl = 'capstan_main'; end
     
     assignin('base', 'config', config);   % the model reads 'config' from the base workspace
+    ensure_startup_params();               % startup_cmd / startup_center must exist to compile
+    set_startup_cmd(mdl, 0);               % normal experiment mode
     
     open(mdl);
     restore = onCleanup(@() restore_outputs(mdl));   % restore setting afterwards, never errors
