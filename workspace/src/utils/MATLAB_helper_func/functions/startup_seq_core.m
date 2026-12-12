@@ -20,12 +20,12 @@ function [en, tq, phase, th_min, th_max, center_w, idx_in, idx_found, ref] = ...
 %   the user moves the end effector by hand in steps 1 and 2.
 
 Ts     = 0.001;   % [s]
-KP     = 2000;    % [permille/rad]   stiffness (0.01 rad error -> 20 permille)
-KD     = 25;      % [permille/(rad/s)] damping
-KI     = 10000;   % [permille/(rad*s)] integral, only while holding (Ti = KP/KI = 0.2 s)
-TQ_LIM = 300;     % [permille]       torque limit while moving/holding (~0.3 N m)
-V_MOVE = 1.0;     % [rad/s]          setpoint speed towards the centre
-W_FILT = 0.3;     % [-]              speed filter weight of the new sample (tau ~ 3 ms)
+KP     = 675;     % [permille/rad]   stiffness (v1 500 + 35 %)
+KD     = 20.25;   % [permille/(rad/s)] damping  (v1 15 + 35 %)
+KI     = 0;       % [permille/(rad*s)] integral off (was 10000 in v2)
+TQ_LIM = 150;     % [permille]       torque limit while moving/holding (as v1)
+V_MOVE = 1.0;     % [rad/s]          setpoint speed towards the centre (v1 0.3)
+W_FILT = 0.1;     % [-]              speed filter weight of the new sample (as v1, tau ~ 10 ms)
 E_MAX  = 1.0;     % [rad]            position error that trips a fault
 TWO_PI = 2*pi;
 
@@ -91,7 +91,7 @@ switch cmd
             if abs(e) > E_MAX
                 fault = true; en = MotorEnable.Off; phase = StartupPhase.Fault; ui = 0;
             else
-                if phase == StartupPhase.Hold      % integral only at the target
+                if KI > 0 && phase == StartupPhase.Hold   % integral only at the target
                     ui = min(max(ui + KI*e*Ts, -TQ_LIM), TQ_LIM);   % anti-windup clamp
                 end
                 u = KP*e - KD*w + ui;

@@ -89,6 +89,13 @@ pause(1.5);
 end
 
 % --- 4. move to centre and hold --------------------------------------------------------
+if ~confirm_window('Move to centre', ...
+        ['The motor will now MOVE the end effector to the centre. ' ...
+         'Hands off the end effector and the motor. Start?'])
+    fprintf('[startup] Cancelled before moving to the centre - motor off.\n');
+    state = [];
+    return                                   % onCleanup: motor off, run stopped
+end
 set_startup_cmd(mdl, 3);
 t0 = tic;
 while sdi_live_value(mdl, 'startup_phase') ~= double(StartupPhase.Hold)
@@ -152,6 +159,23 @@ while isvalid(f)
     end
     pause(0.1);
 end
+end
+
+function ok = confirm_window(ttl, msg)
+% Yes/No window (the Command Window does not take keyboard input while streaming).
+f = uifigure('Name', ttl, 'Position', [100 100 400 170]);
+uilabel(f, 'Position', [15 70 370 85], 'Text', msg, 'WordWrap', 'on', 'FontSize', 14);
+choice = 0;
+uibutton(f, 'Text', 'Start', 'Position', [60 20 120 40], 'BackgroundColor', [0.5 0.8 0.5], ...
+    'ButtonPushedFcn', @(~,~) set_choice(1));
+uibutton(f, 'Text', 'Cancel (motor off)', 'Position', [220 20 140 40], ...
+    'ButtonPushedFcn', @(~,~) set_choice(-1));
+while isvalid(f) && choice == 0
+    pause(0.1);
+end
+if isvalid(f), delete(f); end
+ok = choice == 1;
+    function set_choice(c), choice = c; end
 end
 
 function hold_window(mdl)

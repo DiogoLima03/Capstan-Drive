@@ -21,13 +21,13 @@ function plotData = extract_plot_data(out, config)
 
     % --- 3. Desired / Reference States ---
     raw_xd = out.x_d.signals.values;
-    if config.sim.mode.refGeneration == RefGeneration.Trajectory
+    if config.sim.mode.refGeneration ~= RefGeneration.Constant
         x_d = extract_4ch(raw_xd);
         plotData.q1_d     = x_d(idx, 1);
         plotData.q2_d     = x_d(idx, 2);
         plotData.dot_q1_d = x_d(idx, 3);
         plotData.dot_q2_d = x_d(idx, 4);
-    elseif config.sim.mode.refGeneration == RefGeneration.Regulation
+    elseif config.sim.mode.refGeneration == RefGeneration.Constant
         plotData.q1_d     = raw_xd(1, 1);
         plotData.q2_d     = raw_xd(1, 2);
         plotData.dot_q1_d = raw_xd(1, 3);

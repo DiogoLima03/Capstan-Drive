@@ -1,11 +1,12 @@
 function config = default_config()
+    % This is configuration for modes of operation (not parameters)
     config.sim.mode.system                               = SystemSym.Experiment;
     config.sim.mode.controller                           = ControllerType.None;
     config.sim.mode.controllerConfig.action              = ControllerAction.PID_zeta_omega;
     config.sim.mode.controllerConfig.payloadCompensation = ControllerPayloadCompensation.NotActive;
     config.sim.mode.payload                              = Payload.None;
     config.sim.mode.inputSaturation                      = InputSaturation.NotActive;
-    config.sim.mode.refGeneration                        = RefGeneration.Trajectory;
+    config.sim.mode.refGeneration                        = RefGeneration.Constant;   % torque reference type (Constant / Sine / ExpSine / SineSequence)
     config.sim.mode.stateObservability                   = StateObservability.FullStateMeasurement;
     config.sim.mode.disturbances.external                = ExtDisturbances.None;
     config.sim.mode.disturbances.measurements            = MeasDisturbances.None;
