@@ -7,11 +7,11 @@ clearvars; close all; clc;
 
 % 1. Config (modes BEFORE apply_sim_config: it creates the variant selectors)
 config = default_config();
-config.sim.mode.controller      = ControllerType.Feedforward;  % reference -> motor torque
+config.sim.mode.controller      = ControllerType.Feedthrough;  % reference -> motor torque
 config.sim.mode.refGeneration   = RefGeneration.Constant;
 config.sim.mode.inputSaturation = InputSaturation.Active;      % limit config.hw.motor.tau_max
-config.ref.constant.tau         = 0;                           % [mNm]
-config.hw.motor.tau_max         = 100;                         % [mNm]
+config.ref.constant.tau         = 0;                           % [Nm]
+config.hw.motor.tau_max         = 0.1;                         % [Nm]
 config.hw.motor.Enable          = MotorEnable.On;
 apply_sim_config(config, 'default_params');
 config = evalin('base', 'config');

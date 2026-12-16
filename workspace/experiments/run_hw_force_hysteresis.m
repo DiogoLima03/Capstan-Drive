@@ -9,19 +9,19 @@
 clearvars; close all; clc;
 
 % 1. Experiment settings ---------------------------------------------------------------
-amps    = [100 200 300];        % [mNm] 10 kg load cell: 300 mNm on the 3.75 mm drum radius ~ 80 N, keep <= 300
+amps    = [0.1 0.2 0.3];        % [Nm] 10 kg load cell: 0.3 Nm on the 3.75 mm drum radius ~ 80 N, keep <= 0.3
 freqs   = [0.1 0.25 0.5 1 2];   % [Hz]  thesis range 0.1 .. 2 Hz
 n_cyc   = 4;                    % cycles per row (the analysis skips the first one)
 t_pause = 2;                    % [s]   torque 0 between rows
 
 % 2. Config ----------------------------------------------------------------------------
 config = default_config();
-config.sim.mode.controller    = ControllerType.Feedforward;   % reference -> motor torque
+config.sim.mode.controller    = ControllerType.Feedthrough;   % reference -> motor torque
 config.sim.mode.refGeneration = RefGeneration.SineSequence;
 config.ref.seq.table          = ref_table(amps, freqs, n_cyc);
 config.ref.seq.t_pause        = t_pause;
 config.sim.mode.inputSaturation = InputSaturation.Active;     % limit config.hw.motor.tau_max
-config.hw.motor.tau_max       = max(amps) + 20;               % [mNm] saturation just above the test
+config.hw.motor.tau_max       = max(amps) + 0.02;             % [Nm] saturation just above the test
 config.hw.motor.Enable        = MotorEnable.On;
 apply_sim_config(config, 'default_params');
 config = evalin('base', 'config');

@@ -1,6 +1,6 @@
 function [tau, seg] = ref_sine_sequence(t, t_start, table, t_pause)
-%REF_SINE_SEQUENCE Several sines one after the other [mNm].
-%   table rows: [A_mNm f_Hz n_cycles]. Row k runs n_cycles whole cycles, then the torque
+%REF_SINE_SEQUENCE Several sines one after the other [Nm].
+%   table rows: [A_Nm f_Hz n_cycles]. Row k runs n_cycles whole cycles, then the torque
 %   is 0 for t_pause s before row k+1. seg = active row (0 = pause / before / after).
 %   Every row starts and ends at 0 torque. Used by the "SineSequence" variant block.
 tau = 0;

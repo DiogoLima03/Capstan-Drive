@@ -4,6 +4,14 @@ function outFile = setup_results(scriptPath, addTimestamp)
 %   outFile = setup_results(mfilename('fullpath'), true)  -> results/scriptName_yyyyMMdd_HHmmss.mat
 if nargin < 2, addTimestamp = false; end
 
+% Run from the Live Editor (or "Run Section"), mfilename gives a temporary
+% LiveEditorEvaluationHelper... name in AppData\Local\Temp: use the open file instead.
+if contains(scriptPath, 'LiveEditorEvaluationHelper')
+    scriptPath = matlab.desktop.editor.getActiveFilename;
+    [d, n] = fileparts(scriptPath);
+    scriptPath = fullfile(d, n);
+end
+
 [expDir, expName] = fileparts(scriptPath);
 resultsDir = fullfile(expDir, '..', 'results');
 if ~isfolder(resultsDir)

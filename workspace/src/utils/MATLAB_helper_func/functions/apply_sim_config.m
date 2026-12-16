@@ -46,6 +46,10 @@ function apply_sim_config(config, paramFile)
     end
     ensure_linear_system_functions(config, config.sim.reloadFunc);
 
-    % 5. Update local config helper
+    % 5. Tunable start-up parameters used by the EtherCAT subsystem (startup_cmd, startup_center).
+    %    Needed for every Update Diagram, also in simulation; keeps existing values.
+    ensure_startup_params();
+
+    % 6. Update local config helper
     evalin('base', 'generate_localConfig_from_workspace');
 end

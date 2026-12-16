@@ -10,7 +10,7 @@
 clearvars; close all; clc;
 
 % 1. Experiment settings ---------------------------------------------------------------
-amps    = [50 100 150];         % [mNm] check first that the largest stays clear of the end stops
+amps    = [0.05 0.1 0.15];      % [Nm] check first that the largest stays clear of the end stops
 freqs   = [0.1 0.25 0.5 1 2];   % [Hz]
 n_cyc   = 4;                    % cycles per row (the analysis skips the first one)
 t_pause = 2;                    % [s]   torque 0 between rows
@@ -18,12 +18,12 @@ k_spring = NaN;                 % [N/m] total spring stiffness (both springs); N
 
 % 2. Config ----------------------------------------------------------------------------
 config = default_config();
-config.sim.mode.controller    = ControllerType.Feedforward;
+config.sim.mode.controller    = ControllerType.Feedthrough;
 config.sim.mode.refGeneration = RefGeneration.SineSequence;
 config.ref.seq.table          = ref_table(amps, freqs, n_cyc);
 config.ref.seq.t_pause        = t_pause;
 config.sim.mode.inputSaturation = InputSaturation.Active;     % limit config.hw.motor.tau_max
-config.hw.motor.tau_max       = max(amps) + 20;               % [mNm] saturation just above the test
+config.hw.motor.tau_max       = max(amps) + 0.02;             % [Nm] saturation just above the test
 config.hw.motor.Enable        = MotorEnable.On;
 config.exp.k_spring           = k_spring;
 apply_sim_config(config, 'default_params');
